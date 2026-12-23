@@ -19,17 +19,17 @@
       },
       "packed": {
         "status": "ready",
-        "path": "models/voice/target/dpdfnet2_48khz_hr.safetensors.xz",
-        "url": "https://raw.githubusercontent.com/Quoriath/cutbase-essentials/main/models/voice/target/dpdfnet2_48khz_hr.safetensors.xz",
-        "format": "safetensors-bf16-norms-f32+xz",
-        "bytes": 3781684,
-        "sha256": "6f0791a4ab572df3d97010e638eb900eadb10c5afb6adc4982bd8a3ea2d8d827",
+        "path": "models/voice/target/dpdfnet2_48khz_hr.safetensors.gz",
+        "url": "https://raw.githubusercontent.com/Quoriath/cutbase-essentials/main/models/voice/target/dpdfnet2_48khz_hr.safetensors.gz",
+        "format": "safetensors-bf16-norms-f32+gz",
+        "bytes": 4154586,
+        "sha256": "374d5e0951784253d9a37a6031950eb0bdf70ce6bdc4516c5f7330d248e3eae5",
         "extracted_file": "dpdfnet2_48khz_hr.safetensors",
         "extracted_bytes": 5233124,
         "extracted_sha256": "8ddbc30ed81362f0f22092b349d5d24bdf92be49f1270d7701ca333f1276f595",
         "tensors_kept": 590,
         "tensors_dropped": 23,
-        "saved_percent": 64.78
+        "saved_percent": 61.31
       }
     }
   ]
