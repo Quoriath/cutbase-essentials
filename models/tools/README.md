@@ -1,19 +1,31 @@
 # Model Packer Tools
 
-`pack_model.py` adalah tool Python murni (tanpa `torch`) untuk memangkas dan mengompresi checkpoint PyTorch `.pth` (format zip torch ≥ 1.6) menjadi file **safetensors** terkompresi (`xz`, `zst`, atau `gz`).
+## `packer/` (Rust — utama, mandiri)
 
-## Contoh (resep `DPDFNet2-48kHz-HR`)
+Crate Rust murni di [`packer/`](./packer/) (zero C dependency, tidak bergantung ke path luar `essentials/`). Mendukung:
+- Konversi `f32` / `f16` / `bf16` / `int8-row` (tanpa `-128`, cocok dengan `cutbase-ml::bytes::Quantized`) dengan opsi `--keep-norms-f32`.
+- Pemangkasan tensor (`--strip <substr>`).
+- Super-kompresi lossless **`CBSP` v1** (*Cutbase Super Pack*): global 2-byte plane shuffle (`lo` bytes lalu `hi` bytes) pada area data safetensors diikuti `gzip -9 -n` deterministik.
+  - Header safetensors (`8 + header_len`) disimpan apa adanya.
+  - Di perangkat, dekompresi pure-Rust `flate2` + unshuffle 2-byte hanya ~25 baris kode aman tanpa dependency baru.
+  - Menghemat **+1.08 MB** tambahan dibanding `gzip -9` biasa across 3 model (`10.41 MB → 9.33 MB`).
 
 ```bash
-python3 models/tools/pack_model.py dpdfnet2_48khz_hr.pth \
-  --out models/voice/target/dpdfnet2_48khz_hr.safetensors \
-  --dtype bf16 \
-  --strip-regex 'num_batches_tracked$|^erb_fb$|^erb_inv_fb$|^stft\.w$|^istft\.w_inv$|^istft_norm\.w_inv$|^mask\.erb_inv_fb$|^enc\.lsnr_fc\.' \
-  --compress xz
+cd models/tools/packer
+cargo build --release
+
+# Repack file .safetensors.gz yang sudah ada ke .cbsp + verifikasi round-trip SHA-256
+./target/release/cutbase-packer repack-gz input.safetensors.gz output.safetensors.cbsp
+
+# Pack & trim langsung dari safetensors/.gz
+./target/release/cutbase-packer pack input.safetensors output.safetensors.cbsp \
+  --dtype bf16 --keep-norms-f32 --strip num_batches_tracked
+
+# Ekstrak & verifikasi
+./target/release/cutbase-packer unpack output.safetensors.cbsp restored.safetensors
+./target/release/cutbase-packer verify output.safetensors.cbsp <expected_extracted_sha256>
 ```
 
-Opsi `--dtype`:
-- `f32`: lossless
-- `f16`: half precision (norm stat tetap `f32`)
-- `bf16`: bfloat16 (norm stat tetap `f32`) — rasio kompresi terbaik yang langsung didukung `cutbase-ml`
-- `int8-row`: kuantisasi simetris `-127..=127` per baris (cocok dengan `cutbase-ml::bytes::Quantized`)
+## `pack_model.py` (helper awal untuk `.pth`)
+
+Tetap disimpan untuk mengonversi checkpoint PyTorch `.pth` (format zip maupun legacy) menjadi `.safetensors` tanpa memasang PyTorch, sebelum dikemas ulang dengan `cutbase-packer`.

@@ -9,7 +9,9 @@ dist/
 *.bin
 *.tmp
 __pycache__/
+models/tools/packer/target/
 # Allow verified compressed bundles inside models/*/target/
 !models/*/target/*.xz
 !models/*/target/*.zst
 !models/*/target/*.gz
+!models/*/target/*.cbsp

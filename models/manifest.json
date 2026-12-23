@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "hub": "Quoriath/cutbase-essentials",
-  "notes": "Pinned model catalog. Every file served to Cutbase MUST carry a verified sha256 and exact byte size.",
+  "notes": "Pinned model catalog. Every file served to Cutbase uses CBSP v1 (global 2-byte plane shuffle + deterministic gzip -9) and carries a verified sha256 and exact byte size.",
   "models": [
     {
       "id": "voice.dpdfnet2_48khz_hr",
@@ -19,17 +19,17 @@
       },
       "packed": {
         "status": "ready",
-        "path": "models/voice/target/dpdfnet2_48khz_hr.safetensors.gz",
-        "url": "https://raw.githubusercontent.com/Quoriath/cutbase-essentials/526327f2563ac3f7a4532c94cccd2b97c7616125/models/voice/target/dpdfnet2_48khz_hr.safetensors.gz",
-        "format": "safetensors-bf16-norms-f32+gz",
-        "bytes": 4154586,
-        "sha256": "374d5e0951784253d9a37a6031950eb0bdf70ce6bdc4516c5f7330d248e3eae5",
+        "path": "models/voice/target/dpdfnet2_48khz_hr.safetensors.cbsp",
+        "format": "safetensors-bf16-norms-f32+cbsp-v1",
+        "bytes": 3687591,
+        "plain_gz_bytes": 4154586,
+        "sha256": "b3138e0e7d98b0075afe1d21b2744774405a35eeebfbe7ea39a30b8e3b175ced",
         "extracted_file": "dpdfnet2_48khz_hr.safetensors",
         "extracted_bytes": 5233124,
         "extracted_sha256": "8ddbc30ed81362f0f22092b349d5d24bdf92be49f1270d7701ca333f1276f595",
         "tensors_kept": 590,
         "tensors_dropped": 23,
-        "saved_percent": 61.31
+        "saved_percent": 65.66
       }
     },
     {
@@ -41,16 +41,17 @@
       "source_repo": "https://github.com/xinntao/Real-ESRGAN",
       "upstream": {
         "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth",
-        "sha256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+        "sha256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f505bece96292",
         "bytes": 4885111,
         "format": "pytorch-pth-f32"
       },
       "packed": {
         "status": "ready",
-        "path": "models/vision/target/realesr-general-x4v3.safetensors.gz",
-        "format": "safetensors-f16+gz",
-        "bytes": 2273348,
-        "sha256": "5caf4530a0bef0cd71f08fea81fd3c6e31f505a335651094b83592f25d8f8d8e",
+        "path": "models/vision/target/realesr-general-x4v3.safetensors.cbsp",
+        "format": "safetensors-f16+cbsp-v1",
+        "bytes": 2132192,
+        "plain_gz_bytes": 2273348,
+        "sha256": "8a5e6b0e73b26086b3388a6d664fa90781930927d566646f10f855e55f140ee7",
         "extracted_file": "realesr-general-x4v3.safetensors",
         "extracted_bytes": 2435336,
         "extracted_sha256": "47c40179f90bf3862cdb8764fe90bce1489ef6af08432a6976c9738946af5d09",
@@ -58,7 +59,7 @@
         "tensors_dropped": 0,
         "psnr_db": 63.86,
         "max_abs_diff_u8": 1,
-        "saved_percent": 53.46
+        "saved_percent": 56.35
       }
     },
     {
@@ -77,10 +78,11 @@
       },
       "packed": {
         "status": "ready",
-        "path": "models/vision/target/fastdvdnet-clipped.safetensors.gz",
-        "format": "safetensors-bf16-norms-f32+gz",
-        "bytes": 3978282,
-        "sha256": "98e7d00301e0458c196c80163ae0b59c4d84a092e690c1a3082ae18a20868f5a",
+        "path": "models/vision/target/fastdvdnet-clipped.safetensors.cbsp",
+        "format": "safetensors-bf16-norms-f32+cbsp-v1",
+        "bytes": 3507086,
+        "plain_gz_bytes": 3978282,
+        "sha256": "af1d936b6d8e05dfc6a3d8b5712e74daecfaabe7123986ef50ab1149b3cc46a4",
         "extracted_file": "fastdvdnet-clipped.safetensors",
         "extracted_bytes": 4991304,
         "extracted_sha256": "58bd9900ac5ae7e8482c31c9f420450e4f137a2c990fe0840aac7983c31d2bb5",
@@ -88,7 +90,7 @@
         "tensors_dropped": 26,
         "psnr_db": 54.39,
         "max_abs_diff_u8": 2,
-        "saved_percent": 60.1
+        "saved_percent": 64.83
       }
     }
   ]
