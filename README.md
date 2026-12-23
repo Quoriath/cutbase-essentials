@@ -22,9 +22,13 @@ essentials/
 
 ## Model tersedia
 
-| Model | Kategori | Asli (`.pth`) | Hasil kompresi | Penghematan | Format setelah ekstrak | Lisensi |
+| Model | Kategori | Asli (`.pth`) | Hasil kompresi | Penghematan | Kualitas vs `f32` | Lisensi |
 |---|---|---:|---:|---:|---|---|
-| **DPDFNet2-48kHz-HR** | `voice` | 10.74 MB | **4.15 MB** (`bf16` + `gzip -9`) | **-61.3%** | `dpdfnet2_48khz_hr.safetensors` (5.23 MB) | Apache-2.0 (Ceva, Inc.) |
+| **DPDFNet2-48kHz-HR** | `voice` | 10.74 MB | **4.15 MB** (`bf16` + `gzip -9`) | **-61.3%** | Lulus test noise >10× | Apache-2.0 (Ceva, Inc.) |
+| **Real-ESRGAN x4v3** | `vision` | 4.89 MB | **2.27 MB** (`f16` + `gzip -9`) | **-53.5%** | **63.86 dB** (maks 1/255) | BSD-3-Clause (Xintao Wang) |
+| **FastDVDnet** | `vision` | 9.97 MB | **3.98 MB** (`bf16` + `gzip -9`) | **-60.1%** | **54.39 dB** (maks 2/255) | MIT (Matias Tassano) |
+
+Total unduhan: **25.60 MB → 10.40 MB (-59.4%, hemat 15.20 MB)**.
 
 ### Cara ekstrak & verifikasi
 

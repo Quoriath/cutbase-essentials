@@ -20,7 +20,7 @@
       "packed": {
         "status": "ready",
         "path": "models/voice/target/dpdfnet2_48khz_hr.safetensors.gz",
-        "url": "https://raw.githubusercontent.com/Quoriath/cutbase-essentials/main/models/voice/target/dpdfnet2_48khz_hr.safetensors.gz",
+        "url": "https://raw.githubusercontent.com/Quoriath/cutbase-essentials/526327f2563ac3f7a4532c94cccd2b97c7616125/models/voice/target/dpdfnet2_48khz_hr.safetensors.gz",
         "format": "safetensors-bf16-norms-f32+gz",
         "bytes": 4154586,
         "sha256": "374d5e0951784253d9a37a6031950eb0bdf70ce6bdc4516c5f7330d248e3eae5",
@@ -30,6 +30,65 @@
         "tensors_kept": 590,
         "tensors_dropped": 23,
         "saved_percent": 61.31
+      }
+    },
+    {
+      "id": "vision.realesr_general_x4v3",
+      "category": "vision",
+      "name": "Real-ESRGAN realesr-general-x4v3",
+      "author": "Xintao Wang et al.",
+      "license": "BSD-3-Clause",
+      "source_repo": "https://github.com/xinntao/Real-ESRGAN",
+      "upstream": {
+        "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth",
+        "sha256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+        "bytes": 4885111,
+        "format": "pytorch-pth-f32"
+      },
+      "packed": {
+        "status": "ready",
+        "path": "models/vision/target/realesr-general-x4v3.safetensors.gz",
+        "format": "safetensors-f16+gz",
+        "bytes": 2273348,
+        "sha256": "5caf4530a0bef0cd71f08fea81fd3c6e31f505a335651094b83592f25d8f8d8e",
+        "extracted_file": "realesr-general-x4v3.safetensors",
+        "extracted_bytes": 2435336,
+        "extracted_sha256": "47c40179f90bf3862cdb8764fe90bce1489ef6af08432a6976c9738946af5d09",
+        "tensors_kept": 101,
+        "tensors_dropped": 0,
+        "psnr_db": 63.86,
+        "max_abs_diff_u8": 1,
+        "saved_percent": 53.46
+      }
+    },
+    {
+      "id": "vision.fastdvdnet_clipped",
+      "category": "vision",
+      "name": "FastDVDnet (model_clipped_noise)",
+      "author": "Matias Tassano et al.",
+      "license": "MIT",
+      "source_repo": "https://github.com/m-tassano/fastdvdnet",
+      "source_commit": "c8fdf6182a0340e89dd18f5df25b47337cbede6f",
+      "upstream": {
+        "url": "https://raw.githubusercontent.com/m-tassano/fastdvdnet/c8fdf6182a0340e89dd18f5df25b47337cbede6f/model_clipped_noise.pth",
+        "sha256": "8118974ac7defaa5037f73caf87e0cb53efcfa49ae77d55c05ab187f59e55949",
+        "bytes": 9971551,
+        "format": "pytorch-legacy-pth-f32"
+      },
+      "packed": {
+        "status": "ready",
+        "path": "models/vision/target/fastdvdnet-clipped.safetensors.gz",
+        "format": "safetensors-bf16-norms-f32+gz",
+        "bytes": 3978282,
+        "sha256": "98e7d00301e0458c196c80163ae0b59c4d84a092e690c1a3082ae18a20868f5a",
+        "extracted_file": "fastdvdnet-clipped.safetensors",
+        "extracted_bytes": 4991304,
+        "extracted_sha256": "58bd9900ac5ae7e8482c31c9f420450e4f137a2c990fe0840aac7983c31d2bb5",
+        "tensors_kept": 136,
+        "tensors_dropped": 26,
+        "psnr_db": 54.39,
+        "max_abs_diff_u8": 2,
+        "saved_percent": 60.1
       }
     }
   ]

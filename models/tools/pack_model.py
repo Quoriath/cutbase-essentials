@@ -88,11 +88,140 @@ def _numel(size: Tuple[int, ...]) -> int:
     return n
 
 
+_LEGACY_MAGIC = bytes([
+    0x80, 0x02, 0x8A, 0x0A, 0x6C, 0xFC, 0x9C, 0x46, 0xF9, 0x20, 0x6A, 0xA8, 0x50, 0x19, 0x2E,
+])
+
+
+def _storage_itemsize(stype: str) -> int:
+    return {
+        "FloatStorage": 4,
+        "IntStorage": 4,
+        "DoubleStorage": 8,
+        "LongStorage": 8,
+        "ComplexFloatStorage": 8,
+        "HalfStorage": 2,
+        "BFloat16Storage": 2,
+        "ShortStorage": 2,
+        "ByteStorage": 1,
+        "CharStorage": 1,
+        "BoolStorage": 1,
+    }.get(stype, 1)
+
+
+def _unpack_tensor(
+    buf: bytes,
+    stype: str,
+    offset: int,
+    size: Tuple[int, ...],
+    stride: Tuple[int, ...],
+) -> List[float]:
+    if stype == "FloatStorage":
+        itemsize, fmt = 4, "<f"
+    elif stype == "DoubleStorage":
+        itemsize, fmt = 8, "<d"
+    else:
+        itemsize, fmt = 2, "<e"
+    count = _numel(size)
+    if _is_contiguous(size, stride):
+        start = offset * itemsize
+        end = start + count * itemsize
+        return [float(x) for x in struct.unpack(f"<{count}{fmt[1]}", buf[start:end])]
+    # General strided copy into row-major order.
+    unpack_one = struct.Struct(fmt).unpack_from
+    out: List[float] = [0.0] * count
+    if not size:
+        out[0] = float(unpack_one(buf, offset * itemsize)[0])
+        return out
+    ndim = len(size)
+    idx = [0] * ndim
+    for flat in range(count):
+        src = offset
+        for d in range(ndim):
+            src += idx[d] * stride[d]
+        out[flat] = float(unpack_one(buf, src * itemsize)[0])
+        for d in range(ndim - 1, -1, -1):
+            idx[d] += 1
+            if idx[d] < size[d]:
+                break
+            idx[d] = 0
+    return out
+
+
+def _load_legacy_pth(
+    path: Path,
+    skip_patterns: List[re.Pattern[str]] | None = None,
+) -> Tuple[Dict[str, Tuple[Tuple[int, ...], List[float]]], int]:
+    tensors: Dict[str, Tuple[Tuple[int, ...], List[float]]] = {}
+    dropped = 0
+    with path.open("rb") as f:
+        _magic = _RestrictedUnpickler(f).load()
+        _proto = _RestrictedUnpickler(f).load()
+        _sys_info = _RestrictedUnpickler(f).load()
+        raw_obj = _RestrictedUnpickler(f).load()
+        keys = _RestrictedUnpickler(f).load()
+        if not isinstance(raw_obj, dict) or not isinstance(keys, list):
+            raise ValueError(f"{path}: unexpected legacy checkpoint structure")
+        needed: Dict[str, str] = {}
+
+        def _collect(obj):
+            if isinstance(obj, dict):
+                for v in obj.values():
+                    _collect(v)
+            elif isinstance(obj, _TensorRef):
+                stype, skey, _ = obj.storage
+                needed[skey] = stype
+
+        _collect(raw_obj)
+        storage_bytes: Dict[str, bytes] = {}
+        for skey in keys:
+            skey = str(skey)
+            raw_count = f.read(8)
+            if len(raw_count) != 8:
+                raise ValueError(f"{path}: truncated legacy storage header for {skey!r}")
+            count = struct.unpack("<Q", raw_count)[0]
+            stype = needed.get(skey, "ByteStorage")
+            nbytes = count * _storage_itemsize(stype)
+            data = f.read(nbytes)
+            if len(data) != nbytes:
+                raise ValueError(f"{path}: truncated legacy storage bytes for {skey!r}")
+            if skey in needed:
+                storage_bytes[skey] = data
+
+        def _walk(obj, key_prefix: str):
+            nonlocal dropped
+            for k, v in obj.items():
+                full = f"{key_prefix}.{k}" if key_prefix else str(k)
+                if isinstance(v, dict):
+                    _walk(v, full)
+                    continue
+                if not isinstance(v, _TensorRef):
+                    continue
+                if skip_patterns and any(p.search(full) for p in skip_patterns):
+                    dropped += 1
+                    continue
+                stype, skey, _ = v.storage
+                if stype not in ("FloatStorage", "DoubleStorage", "HalfStorage"):
+                    dropped += 1
+                    continue
+                tensors[full] = (
+                    v.size,
+                    _unpack_tensor(storage_bytes[skey], stype, v.offset, v.size, v.stride),
+                )
+
+        _walk(raw_obj, "")
+    return tensors, dropped
+
+
 def load_pth_float_tensors(
     path: Path,
     skip_patterns: List[re.Pattern[str]] | None = None,
 ) -> Tuple[Dict[str, Tuple[Tuple[int, ...], List[float]]], int]:
     """Return ({name: (shape, flat_f32_values)}, dropped_count) for kept float tensors."""
+    with path.open("rb") as f:
+        head = f.read(len(_LEGACY_MAGIC))
+    if head == _LEGACY_MAGIC:
+        return _load_legacy_pth(path, skip_patterns=skip_patterns)
     tensors: Dict[str, Tuple[Tuple[int, ...], List[float]]] = {}
     dropped = 0
     with zipfile.ZipFile(path, "r") as zf:
@@ -105,34 +234,32 @@ def load_pth_float_tensors(
         if not isinstance(raw_obj, dict):
             raise ValueError(f"{path}: top-level checkpoint object is not a dict")
 
+        def _walk(obj, key_prefix: str):
+            nonlocal dropped
+            for k, v in obj.items():
+                full = f"{key_prefix}.{k}" if key_prefix else str(k)
+                if isinstance(v, dict):
+                    _walk(v, full)
+                    continue
+                if not isinstance(v, _TensorRef):
+                    continue
+                if skip_patterns and any(p.search(full) for p in skip_patterns):
+                    dropped += 1
+                    continue
+                stype, skey, _ = v.storage
+                if stype not in ("FloatStorage", "DoubleStorage", "HalfStorage"):
+                    dropped += 1
+                    continue
+                entry = f"{prefix}data/{skey}"
+                if entry not in storage_cache:
+                    storage_cache[entry] = zf.read(entry)
+                tensors[full] = (
+                    v.size,
+                    _unpack_tensor(storage_cache[entry], stype, v.offset, v.size, v.stride),
+                )
+
         storage_cache: Dict[str, bytes] = {}
-        for name, ref in raw_obj.items():
-            if not isinstance(ref, _TensorRef):
-                continue
-            if skip_patterns and any(p.search(name) for p in skip_patterns):
-                dropped += 1
-                continue
-            stype, skey, _ = ref.storage
-            if stype not in ("FloatStorage", "DoubleStorage", "HalfStorage"):
-                dropped += 1
-                continue
-            if not _is_contiguous(ref.size, ref.stride):
-                raise ValueError(f"{path}: non-contiguous tensor {name!r} is not supported")
-            entry = f"{prefix}data/{skey}"
-            if entry not in storage_cache:
-                storage_cache[entry] = zf.read(entry)
-            buf = storage_cache[entry]
-            count = _numel(ref.size)
-            if stype == "FloatStorage":
-                itemsize, fmt = 4, f"<{count}f"
-            elif stype == "DoubleStorage":
-                itemsize, fmt = 8, f"<{count}d"
-            else:
-                itemsize, fmt = 2, f"<{count}e"
-            start = ref.offset * itemsize
-            end = start + count * itemsize
-            values = [float(v) for v in struct.unpack(fmt, buf[start:end])]
-            tensors[name] = (ref.size, values)
+        _walk(raw_obj, "")
     return tensors, dropped
 
 
