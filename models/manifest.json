@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "hub": "Quoriath/cutbase-essentials",
+  "notes": "Pinned model catalog. Every file served to Cutbase MUST carry a verified sha256 and exact byte size.",
+  "models": [
+    {
+      "id": "voice.dpdfnet2_48khz_hr",
+      "category": "voice",
+      "name": "DPDFNet2-48kHz-HR",
+      "author": "Ceva, Inc.",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/ceva-ip/DPDFNet",
+      "source_commit": "9bd9844a227bb6aa57e55588d8d0e961fcff1c46",
+      "upstream": {
+        "url": "https://huggingface.co/Ceva-IP/DPDFNet/resolve/dd6818d00f50c836fed43a6243ebe49116de5964/checkpoints/dpdfnet2_48khz_hr.pth",
+        "sha256": "f4eb984dc80d66d6e417a8d6ad8855b4fd0b559452db1e68950f028234109d5c",
+        "bytes": 10738298,
+        "format": "pytorch-pth-f32"
+      },
+      "packed": {
+        "status": "ready",
+        "path": "models/voice/target/dpdfnet2_48khz_hr.safetensors.xz",
+        "url": "https://raw.githubusercontent.com/Quoriath/cutbase-essentials/main/models/voice/target/dpdfnet2_48khz_hr.safetensors.xz",
+        "format": "safetensors-bf16-norms-f32+xz",
+        "bytes": 3781684,
+        "sha256": "6f0791a4ab572df3d97010e638eb900eadb10c5afb6adc4982bd8a3ea2d8d827",
+        "extracted_file": "dpdfnet2_48khz_hr.safetensors",
+        "extracted_bytes": 5233124,
+        "extracted_sha256": "8ddbc30ed81362f0f22092b349d5d24bdf92be49f1270d7701ca333f1276f595",
+        "tensors_kept": 590,
+        "tensors_dropped": 23,
+        "saved_percent": 64.78
+      }
+    }
+  ]
+}

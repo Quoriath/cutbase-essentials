@@ -1,0 +1,15 @@
+# Ignore large raw checkpoints and temporary build artifacts
+dist/
+*.pth
+*.pt
+*.ckpt
+*.ckpt.best
+*.safetensors
+*.onnx
+*.bin
+*.tmp
+__pycache__/
+# Allow verified compressed bundles inside models/*/target/
+!models/*/target/*.xz
+!models/*/target/*.zst
+!models/*/target/*.gz

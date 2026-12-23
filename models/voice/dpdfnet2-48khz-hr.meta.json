@@ -1,0 +1,32 @@
+{
+  "id": "voice.dpdfnet2_48khz_hr",
+  "sample_rate": 48000,
+  "fft": 960,
+  "hop": 480,
+  "df_bins": 96,
+  "df_order": 5,
+  "lookahead": 2,
+  "alpha_norm": 0.98,
+  "mask_method": "before_df",
+  "license": "Apache-2.0",
+  "credit": "Ceva, Inc. (https://github.com/ceva-ip/DPDFNet)",
+  "source_checkpoint_sha256": "f4eb984dc80d66d6e417a8d6ad8855b4fd0b559452db1e68950f028234109d5c",
+  "source_checkpoint_bytes": 10738298,
+  "packed_format": "safetensors-bf16-norms-f32+xz",
+  "packed_bytes": 3781684,
+  "packed_sha256": "6f0791a4ab572df3d97010e638eb900eadb10c5afb6adc4982bd8a3ea2d8d827",
+  "extracted_bytes": 5233124,
+  "extracted_sha256": "8ddbc30ed81362f0f22092b349d5d24bdf92be49f1270d7701ca333f1276f595",
+  "tensors_kept": 590,
+  "tensors_dropped": 23,
+  "unused_tensors_to_strip": [
+    "num_batches_tracked$",
+    "^erb_fb$",
+    "^erb_inv_fb$",
+    "^stft\\.w$",
+    "^istft\\.w_inv$",
+    "^istft_norm\\.w_inv$",
+    "^mask\\.erb_inv_fb$",
+    "^enc\\.lsnr_fc\\."
+  ]
+}
