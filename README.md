@@ -21,6 +21,7 @@ essentials/
 │   │   └── target/
 │   │       ├── realesr-general-x4v3.safetensors.cbsp # 2.13 MB (-56.4% dari 4.89 MB .pth)
 │   │       ├── fastdvdnet-clipped.safetensors.cbsp   # 3.51 MB (-64.8% dari 9.97 MB .pth)
+│   │       ├── u2netp.safetensors.cbsp               # 1.99 MB (-56.6% dari 4.57 MB .onnx)
 │   │       └── SHA256SUMS
 │   └── experiments/         # Sandbox pengujian model baru & catatan benchmark
 └── server/                  # Cetak biru server statis mandiri (Caddy + Docker Compose)
@@ -33,8 +34,9 @@ essentials/
 | **DPDFNet2-48kHz-HR** | `voice` | 10.74 MB | 4.15 MB | **3.69 MB** | **-65.7%** | Lulus test noise >10× | Apache-2.0 (Ceva, Inc.) |
 | **Real-ESRGAN x4v3** | `vision` | 4.89 MB | 2.27 MB | **2.13 MB** | **-56.4%** | **63.86 dB** (maks 1/255) | BSD-3-Clause (Xintao Wang) |
 | **FastDVDnet** | `vision` | 9.97 MB | 3.98 MB | **3.51 MB** | **-64.8%** | **54.39 dB** (maks 2/255) | MIT (Matias Tassano) |
+| **U-2-Netp** | `vision` | 4.57 MB | 2.12 MB | **1.99 MB** | **-56.6%** | **64.44 dB** (maks 4.5/255) | Apache-2.0 (Xuebin Qin) |
 
-Total unduhan: **25.60 MB → 10.41 MB (`gzip`) → `9.33 MB` (`CBSP` v1, -63.6% dari `.pth`, hemat tambahan 1.08 MB tanpa turun kualitas!)**.
+Total unduhan: **30.17 MB → 12.53 MB (`gzip`) → `11.32 MB` (`CBSP` v1, -62.5%, hemat tambahan 1.21 MB tanpa turun kualitas!)**.
 
 ### Cara ekstrak & verifikasi
 

@@ -92,6 +92,36 @@
         "max_abs_diff_u8": 2,
         "saved_percent": 64.83
       }
+    },
+    {
+      "id": "vision.u2netp",
+      "category": "vision",
+      "name": "U-2-Netp (Salient Object Segmentation)",
+      "author": "Xuebin Qin et al. (ONNX export by BritishWerewolf)",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/xuebinqin/U-2-Net",
+      "upstream": {
+        "url": "https://huggingface.co/BritishWerewolf/U-2-Netp/resolve/7112208dbac3a3642496c8d54e2f0f9bb3dc1dc8/onnx/model.onnx",
+        "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+        "bytes": 4574861,
+        "format": "onnx-f32-bn-folded"
+      },
+      "packed": {
+        "status": "ready",
+        "path": "models/vision/target/u2netp.safetensors.cbsp",
+        "format": "safetensors-f16-biases-f32+cbsp-v1",
+        "bytes": 1986736,
+        "plain_gz_bytes": 2117887,
+        "sha256": "5101ff8a2aabf6468dce7c3d1947184396d637b46ba005f3460e7fd1a8c390ca",
+        "extracted_file": "u2netp.safetensors",
+        "extracted_bytes": 2270601,
+        "extracted_sha256": "9f754eb5f7aa0e9479158369d5c80527fa7e4ff64c4b4dff1d0400c3d2533c6b",
+        "tensors_kept": 238,
+        "tensors_dropped": 0,
+        "psnr_db": 64.44,
+        "max_abs_diff_u8": 4.5,
+        "saved_percent": 56.57
+      }
     }
   ]
 }
